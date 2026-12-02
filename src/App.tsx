@@ -1,10 +1,23 @@
-import { Button } from "@/components/ui/button";
+import { Routes, Route } from "react-router";
+import { Layout } from "@/components/Layout";
+import Home from "@/pages/Home";
+import About from "@/pages/About";
+import Projects from "@/pages/Projects";
+import ProjectDetail from "@/pages/ProjectDetail";
+import Contact from "@/pages/Contact";
+import NotFound from "@/pages/NotFound";
 
 export default function App() {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center gap-4">
-      <h1 className="text-5xl font-bold text-blue-600">Tailwind jalan!</h1>
-      <Button>Shadcn jalan!</Button>
-    </div>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<Home />} />
+        <Route path="about" element={<About />} />
+        <Route path="projects" element={<Projects />} />
+        <Route path="projects/:slug" element={<ProjectDetail />} />
+        <Route path="contact" element={<Contact />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
   );
 }
