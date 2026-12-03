@@ -25,15 +25,15 @@ export default function ProjectDetail() {
       <p className="text-sm tracking-wide text-neutral-600 uppercase">
         {project.category} · {project.year}
       </p>
-      <h1 className="mt-2 font-display text-6xl leading-none md:text-9xl">{project.title}</h1>
+      <h1 className="mt-2 font-display text-display break-words">{project.title}</h1>
 
       <Cutout rotate={-1} className="mt-12 h-[320px] overflow-hidden md:h-[480px]">
         <div className="h-full w-full" style={{ backgroundColor: project.color }} />
       </Cutout>
 
-      <div className="mt-16 grid gap-10 md:grid-cols-12">
-        <p className="text-xl leading-relaxed md:col-span-7">{project.summary}</p>
-        <ul className="flex flex-wrap content-start gap-3 md:col-span-5">
+      <div className="mt-16 grid gap-10 lg:grid-cols-12">
+        <p className="text-xl leading-relaxed lg:col-span-7">{project.summary}</p>
+        <ul className="flex flex-wrap content-start gap-3 lg:col-span-5">
           {project.tech.map((t) => (
             <li key={t} className="rounded-full border-2 border-ink bg-white px-5 py-2 text-sm font-medium">
               {t}

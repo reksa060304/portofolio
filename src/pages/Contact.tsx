@@ -1,4 +1,9 @@
-import { useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
+import {
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+  type ReactNode,
+} from "react";
 import { Cutout } from "@/components/Cutout";
 import { OvalButton } from "@/components/OvalButton";
 import { Sticker } from "@/components/Sticker";
@@ -14,17 +19,27 @@ const inputClass =
 function validate(values: FormState): Errors {
   const errors: Errors = {};
   if (values.name.trim().length < 2) errors.name = "Isi nama minimal 2 huruf.";
-  if (!/^\S+@\S+\.\S+$/.test(values.email)) errors.email = "Format email belum benar.";
-  if (values.message.trim().length < 10) errors.message = "Pesan minimal 10 karakter.";
+  if (!/^\S+@\S+\.\S+$/.test(values.email))
+    errors.email = "Format email belum benar.";
+  if (values.message.trim().length < 10)
+    errors.message = "Pesan minimal 10 karakter.";
   return errors;
 }
 
-type FieldProps = { id: string; label: string; error?: string; children: ReactNode };
+type FieldProps = {
+  id: string;
+  label: string;
+  error?: string;
+  children: ReactNode;
+};
 
 function Field({ id, label, error, children }: FieldProps) {
   return (
     <div className="mt-10">
-      <label htmlFor={id} className="block border-b-2 border-ink pb-2 font-display text-4xl md:text-5xl">
+      <label
+        htmlFor={id}
+        className="block border-b-2 border-ink pb-2 font-display text-4xl md:text-5xl"
+      >
         {label}
       </label>
       {children}
@@ -42,7 +57,9 @@ export default function Contact() {
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
 
-  function handleChange(e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
+  function handleChange(
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
     setSent(false);
@@ -61,9 +78,12 @@ export default function Contact() {
   }
 
   return (
-    <main className="mx-auto grid max-w-[1200px] gap-12 px-6 pt-12 md:grid-cols-2 md:px-10 md:pt-16">
-      <div className="relative hidden min-h-[420px] md:block">
-        <Sticker rotate={-6} className="absolute top-8 left-10 z-10 w-[85%] py-8 text-4xl lg:text-5xl">
+    <main className="mx-auto grid max-w-[1200px] gap-12 px-6 pt-12 lg:grid-cols-2 md:px-10 md:pt-16">
+      <div className="relative hidden-h-[420px] lg:block">
+        <Sticker
+          rotate={-6}
+          className="absolute top-8 left-10 z-10 w-[85%] py-8 text-3xl xl:tsxt-5xl"
+        >
           Ring, ring!
           <br />
           Got something to share?
@@ -77,7 +97,10 @@ export default function Contact() {
       </div>
 
       <div>
-        <h1 className="font-display text-7xl leading-none md:text-9xl">Contact</h1>
+        <Sticker rotate={-4} className="mb-6 px-6 py-2 text-2xl lg:hidden">
+          Got something to share?
+        </Sticker>
+        <h1 className="font-display text-display">Contact</h1>
 
         <form onSubmit={handleSubmit} noValidate>
           <Field id="name" label="Name" error={errors.name}>
@@ -128,7 +151,10 @@ export default function Contact() {
           </div>
 
           {sent && (
-            <p role="status" className="mt-6 rounded-3xl border-2 border-ink bg-lime px-6 py-4">
+            <p
+              role="status"
+              className="mt-6 rounded-3xl border-2 border-ink bg-lime px-6 py-4"
+            >
               Terima kasih! Pesanmu sudah diterima.
             </p>
           )}

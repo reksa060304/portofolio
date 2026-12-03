@@ -9,7 +9,7 @@ export function ProjectCard({ project, index }: Props) {
     <Link to={`/projects/${project.slug}`} className="group block">
       <Cutout
         rotate={index % 2 === 0 ? -2 : 2}
-        className="h-[300px] overflow-hidden transition-transform group-hover:-translate-y-2"
+        className="h-[220px] sm:h-[260px] lg:h-[300px] overflow-hidden transition-transform group-hover:-translate-y-2"
       >
         <div className="h-full w-full" style={{ backgroundColor: project.color }} />
       </Cutout>

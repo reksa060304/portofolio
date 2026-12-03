@@ -139,6 +139,20 @@
 
   --animate-marquee: marquee 30s linear infinite;
 
+  --text-hero: clamp(3rem, 9vw, 8rem);
+  --text-hero--line-height: 0.95;
+  --text-display: clamp(3.5rem, 11vw, 9rem);
+  --text-display--linne-height: 1;
+  --text-heeading: clamp(2.25rem, 5.5vw, 4.5rem);
+  --text-heading--line-height: 1.05;
+  --text-lead: clamp(1.5rem, 3.5vw, 3rem);
+  --text-lead--line-height: 1.1;
+
+  --text-section: clamp(2rem, 4.5vw, 3.5rem);
+  --text-section--line-height: 1.05;
+  --text-cta: clamp(3rem, 8vw, 6rem);
+  --text-cta--line-height: 1;
+
   @keyframes marquee {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }

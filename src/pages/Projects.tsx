@@ -13,7 +13,7 @@ export default function Projects() {
 
   return (
     <main className="mx-auto max-w-[1200px] px-6 pt-12 md:px-10 md:pt-16">
-      <h1 className="font-display text-7xl leading-none md:text-9xl">
+      <h1 className="font-display text-display">
         Pro<span className="text-brand-blue italic">jects</span>
       </h1>
 
@@ -23,7 +23,7 @@ export default function Projects() {
             key={f}
             variant={active === f ? "filled" : "outlined"}
             aria-pressed={active === f}
-            className="min-h-12 px-8 text-2xl"
+            className="min-h-11 px-6 text-xl sm:min-h-12 sm:px-8 sm:text-2xl"
             onClick={() => setActive(f)}
           >
             {f}

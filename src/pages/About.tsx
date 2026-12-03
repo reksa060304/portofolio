@@ -20,18 +20,18 @@ const skills = [
 
 export default function About() {
   return (
-    <main className="mx-auto grid max-w-[1200px] gap-12 px-6 pt-12 md:grid-cols-12 md:px-10 md:pt-16">
-      <div className="md:col-span-5">
+    <main className="mx-auto grid max-w-[1200px] gap-12 px-6 pt-12 lg:grid-cols-12 md:px-10 md:pt-16">
+      <div className="lg:col-span-5">
         <Cutout
           rotate={-3}
-          className="flex h-[480px] items-end justify-center rounded-t-[240px] bg-brand-pink pb-6 text-sm"
+          className="flex h-[360px] sm:h-[420px] lg:h-[480px] items-end justify-center rounded-t-[999px] bg-brand-pink pb-6 text-sm"
         >
           [Foto kamu]
         </Cutout>
       </div>
 
-      <div className="md:col-span-7">
-        <h1 className="font-display text-6xl leading-none md:text-8xl">
+      <div className="lg:col-span-7">
+        <h1 className="font-display text-heading text-balance">
           I design and build things that feel <span className="text-brand-blue italic">human.</span>
         </h1>
         <p className="mt-8 text-lg leading-relaxed">

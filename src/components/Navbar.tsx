@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router";
 import { cn } from "@/lib/utils";
+import { FlowerLogo } from "./FlowerLogo";
 
 const links = [
   { to: "/projects", label: "Projects" },
@@ -8,19 +9,9 @@ const links = [
   { to: "/contact", label: "Contact" },
 ];
 
-function FlowerLogo() {
-  return (
-    <svg width="64" height="64" viewBox="0 0 64 64" fill="#fff" stroke="#0B0B0B" strokeWidth="2.5" aria-hidden="true">
-      {[0, 72, 144, 216, 288].map((angle) => (
-        <ellipse key={angle} cx="32" cy="15" rx="9" ry="13" transform={`rotate(${angle} 32 32)`} />
-      ))}
-    </svg>
-  );
-}
-
 function linkClass({ isActive }: { isActive: boolean }) {
   return cn(
-    "inline-flex min-h-12 items-center justify-center rounded-[50%] border-2 border-ink bg-white px-8 font-display text-2xl transition-colors md:min-h-14 md:px-10 md:text-3xl",
+    "inline-flex min-h-12 items-center justify-center rounded-[50%] border-2 border-ink bg-white px-8 font-display text-2xl shadow-[0_4px_0_0_#0B0B0B] transition-[transform,box-shadow] hover:-translate-y-1 hover:shadow-[0_8px_0_0_#0B0B0B] active:translate-y-0.5 active:shadow-[0_2px_0_0_#0B0B0B] md:min-h-12 md:px-6 md:text-2xl lg:min-h-14 lg:px-10 lg:text-3xl",
     isActive && "border-brand-blue bg-brand-pink text-brand-blue",
   );
 }

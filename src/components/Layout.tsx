@@ -5,7 +5,7 @@ import { ScrollToTop } from "./ScrollToTop";
 
 export function Layout() {
   return (
-    <div className="bg-grid min-h-screen">
+    <div className="bg-grid min-h-svh overflow-x-clip">
       <ScrollToTop />
       <Navbar />
       <Outlet />

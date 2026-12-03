@@ -11,15 +11,24 @@ export default function Home() {
 
   return (
     <main>
-      <section className="mx-auto max-w-[1200px] px-6 pt-12 text-center md:px-10 md:pt-16">
-        <h1 className="font-display text-6xl leading-[0.95] md:text-8xl lg:text-[9rem]">
-          Hi, I'm {site.name}{" "}
-          <br />a <span className="text-brand-blue italic">{site.role}</span>
-          <br />
-          building playful <span className="text-brand-blue italic">web</span> experiences.
+      <section className="mx-auto flex min-h-[calc(100svh-7rem)] max-w-[1200px] flex-col items-center justify-center px-6 pb-10 text-center md:px-10">
+        <Sticker rotate={-6} className="mb-6 px-6 py-2 text-2xl md:text-4xl">
+          Ring, ring!
+        </Sticker>
+
+        <h1 className="font-display text-balance">
+          <span className="block text-hero">Hi, I'm {site.nickname}</span>
+          <span className="mt-2 block text-heading">
+            a <span className="text-brand-blue italic">{site.role}</span>
+          </span>
         </h1>
 
-        <div className="mt-12 flex flex-wrap justify-center gap-6">
+        <p className="mt-6 font-display text-lead">
+          building playful <span className="text-brand-blue italic">web</span>{" "}
+          experiences.
+        </p>
+
+        <div className="mt-10 flex flex-wrap justify-center gap-4 md:gap-6">
           <OvalLink to="/projects" variant="filled">
             See projects
           </OvalLink>
@@ -32,10 +41,9 @@ export default function Home() {
       <div className="mt-24">
         <Marquee />
       </div>
-
       <section className="mx-auto max-w-[1200px] px-6 pt-24 md:px-10">
-        <div className="mb-12 flex items-end justify-between">
-          <h2 className="font-display text-5xl md:text-7xl">
+        <div className="mb-12 flex items-end justify-between gap-4">
+          <h2 className="font-display text-section">
             Selected <span className="text-brand-blue italic">work</span>
           </h2>
           <OvalLink to="/projects" className="hidden md:inline-flex">
@@ -49,11 +57,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1200px] px-6 pt-32 text-center md:px-10">
-        <h2 className="font-display text-6xl md:text-9xl">
+      <section className="mx-auto max-w-[1200px] px-6 pt-20 text-center md:px-10 md:pt-24">
+        <h2 className="font-display text-cta">
           Let's <span className="text-brand-blue italic">talk</span>
         </h2>
-        <div className="mt-10 flex flex-wrap justify-center gap-6">
+        <div className="mt-8 flex flex-wrap justify-center">
           <OvalLink to="/contact" variant="filled">
             Get in touch
           </OvalLink>
