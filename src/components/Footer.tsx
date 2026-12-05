@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { site } from "@/data/site";
-import { FlowerLogo } from "./FlowerLogo";
+import { Logo } from "./Logo";
 
 const linkClass =
   "underline-offset-4 hover:text-brand-blue hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue";
@@ -8,10 +8,10 @@ const linkClass =
 export function Footer() {
   return (
     <footer className="mt-24 border-t-2 border-ink bg-lime">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-12 px-6 py-12 md:flex-row md:justify-between md:px-10">
+      <div className="flex flex-col gap-12 px-6 py-12 md:flex-row md:justify-between md:px-10">
         <div className="flex flex-col justify-between gap-10">
           <Link to="/" aria-label="Beranda">
-            <FlowerLogo fill="none" />
+            <Logo />
           </Link>
           <p className="font-display text-2xl md:text-3xl">
             © {new Date().getFullYear()} {site.name}

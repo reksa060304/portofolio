@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router";
 import { cn } from "@/lib/utils";
-import { FlowerLogo } from "./FlowerLogo";
+import { Logo } from "./Logo";
 
 const links = [
   { to: "/projects", label: "Projects" },
@@ -20,9 +20,9 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="relative z-20 mx-auto flex max-w-[1200px] items-center justify-between px-6 pt-6 md:px-10">
+    <header className="relative z-20 flex items-center justify-between px-6 pt-6 md:px-10">
       <Link to="/" aria-label="Beranda">
-        <FlowerLogo />
+        <Logo />
       </Link>
 
       <nav aria-label="Menu utama" className="hidden gap-7 md:flex">

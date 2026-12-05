@@ -18,15 +18,9 @@ export default function Home() {
 
         <h1 className="font-display text-balance">
           <span className="block text-hero">Hi, I'm {site.nickname}</span>
-          <span className="mt-2 block text-heading">
-            a <span className="text-brand-blue italic">{site.role}</span>
-          </span>
+          <span className="block text-[clamp(2rem,4vw,6rem)] text-brand-blue italic">{site.role}</span>
         </h1>
 
-        <p className="mt-6 font-display text-lead">
-          building playful <span className="text-brand-blue italic">web</span>{" "}
-          experiences.
-        </p>
 
         <div className="mt-10 flex flex-wrap justify-center gap-4 md:gap-6">
           <OvalLink to="/projects" variant="filled">
@@ -59,7 +53,7 @@ export default function Home() {
 
       <section className="mx-auto max-w-[1200px] px-6 pt-20 text-center md:px-10 md:pt-24">
         <h2 className="font-display text-cta">
-          Let's <span className="text-brand-blue italic">talk</span>
+          Let's Work<span className="text-brand-blue italic">Together</span>
         </h2>
         <div className="mt-8 flex flex-wrap justify-center">
           <OvalLink to="/contact" variant="filled">

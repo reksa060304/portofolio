@@ -1,6 +1,6 @@
 export const site = {
   name: "M Reksa Alfiansyah",
-  nickname: "Reksa",
+  nickname: "Reksa Alfiansyah",
   role: "Junior Frontend Developer",
   location: "Bandung, Indonesia",
   email: "mhmmdreksa06@gmail.com",
