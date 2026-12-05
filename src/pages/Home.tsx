@@ -21,11 +21,13 @@ export default function Home() {
 
       const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
 
-      tl.from("[data-reveal]", { yPercent: 115, duration: 1, stagger: 0.15 }).from(
-        "[data-fade]",
-        { y: 24, autoAlpha: 0, duration: 0.7 },
-        "-=0.5",
-      );
+      tl.from("[data-reveal]", { yPercent: 135, duration: 1, stagger: 0.15 })
+        .from(
+          "[data-pop]",
+          { rotate: -8, scale: 0.8, duration: 0.7, ease: "back.out(2.5)" },
+          "-=0.5",
+        )
+        .from("[data-fade]", { y: 24, autoAlpha: 0, duration: 0.7 }, "-=0.5");
     },
     { scope: heroRef },
   );
@@ -37,23 +39,25 @@ export default function Home() {
         className="mx-auto flex min-h-[calc(100svh-7rem)] max-w-[1200px] flex-col items-center justify-center px-6 pb-10 text-center md:px-10"
       >
         <h1 className="font-display text-balance">
-          <span className="block overflow-hidden py-[0.08em]">
-            <span data-reveal className="block text-hero">
+          <span className="block overflow-hidden pt-[0.05em] pb-[0.25em] -mb-[0.15em] text-hero">
+            <span data-reveal className="block  ">
               Hi, I'm {site.nickname}
             </span>
           </span>
-          <span className="block overflow-hidden py-[0.08em]">
+          <span className="block overflow-hidden pt-[0.12em] pb-[0.25em] -mb-[0.15em]">
             <span
               data-reveal
               className="block text-[clamp(2rem,4vw,6rem)] text-brand-blue italic"
             >
-              {site.role}
+              <span data-pop className="inline-block">
+                {site.role}
+              </span>
             </span>
           </span>
         </h1>
 
         <div data-fade className="mt-10 flex flex-wrap justify-center gap-4 md:gap-6">
-          <OvalLink to="/projects" variant="filled">
+          <OvalLink to="/projects">
             See projects
           </OvalLink>
           <a className={ovalClasses("outlined")} href={site.cvUrl} download>
