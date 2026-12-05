@@ -1,17 +1,15 @@
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { projects } from "@/data/projects";
 import { site } from "@/data/site";
 import { Marquee } from "@/components/Marquee";
-import { ProjectCard } from "@/components/ProjectCard";
 import { OvalLink } from "@/components/OvalLink";
 import { ovalClasses } from "@/components/OvalButton";
+import { ProjectFolders } from "@/components/ProjectFolder";
 
 gsap.registerPlugin(useGSAP);
 
-export default function Home() {
-  const featured = projects.slice(0, 3);
+export default function Home() {  
   const heroRef = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -79,11 +77,7 @@ export default function Home() {
             All projects
           </OvalLink>
         </div>
-        <div className="grid gap-12 md:grid-cols-3 md:gap-8">
-          {featured.map((p, i) => (
-            <ProjectCard key={p.id} project={p} index={i} />
-          ))}
-        </div>
+        <ProjectFolders/>
       </section>
 
       <section className="mx-auto max-w-[1200px] px-6 pt-20 text-center md:px-10 md:pt-24">
